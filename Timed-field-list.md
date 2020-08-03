@@ -1,27 +1,23 @@
-# Timed field list
-
-Author: Max S. Haberman
-
 In SurveyCTO, you can use [field lists](https://docs.surveycto.com/02-designing-forms/04-sample-forms/05.field-lists.html) to show multiple fields on the same page, and even create a table of select_one or select_multiple fields. This field pug-in expands upon the field list concept with these two improvements:
 
 * The header row which labels the grid of radio buttons for choices persistently remains at the top of the table, like when you freeze the top row of spreadsheet so it can be seen even when you scroll down.
 * A field time duration can be specified so the field must be completed within a certain time limit
 
-![Selected](readme-images/selected.png)
+![Selected](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/selected.png)
 
 | None selected | All blocked | select_multiple | Not timed |
 | --- | --- | --- | --- |
-| <img src="readme-images/none-selected.png" alt="None selected" title="None selected" width="150px"/> | <img src="readme-images/all-blocked.png" alt="All blocked" title="All blocked" width="150px"/> | <img src="readme-images/select_multiple.png" alt="select_multiple" title="select_multiple" width="150px"/> | <img src="readme-images/not-timed.png" alt="Not timed" title="Not timed" width="150px"/> |
+| <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/none-selected.png" alt="None selected" title="None selected" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/all-blocked.png" alt="All blocked" title="All blocked" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/select_multiple.png" alt="select_multiple" title="select_multiple" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/not-timed.png" alt="Not timed" title="Not timed" width="150px"/> |
 
 | Milliseconds | No change | Blocked checks | No blocking |
 | --- | --- | --- | --- |
-| <img src="readme-images/milliseconds.png" alt="Milliseconds" title="Milliseconds" width="150px"/> | <img src="readme-images/nochange.png" alt="No change" title="No change" width="150px"/> | <img src="readme-images/sm-blocked.png" alt="Blocked checks" title="Blocked checks" width="150px"/> | <img src="readme-images/not-blocked.png" alt="No blocking" title="No blocking" width="150px"/> |
+| <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/milliseconds.png" alt="Milliseconds" title="Milliseconds" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/nochange.png" alt="No change" title="No change" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/sm-blocked.png" alt="Blocked checks" title="Blocked checks" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/not-blocked.png" alt="No blocking" title="No blocking" width="150px"/> |
 
 This field plug-in is useful for many types of timed assessment. For example, what if you are running an EGRA test, and you would like respondents to complete an illogical comparison test (give an English sentence, and ask if it is logical or illogical)? Take a look at the first screenshot above. There are a series of statements in English, and the respondent must determine if each statement is true or false within a time limit. With this field plug-in, the respondent can easily scroll through each row and select the answers, while still being able to see how much time they have left. All the while, the label header row is persistent.  Check out this video for an example:
 
 <video controls width="640">
 
-  <source src="readme-images/web_collect.mp4"
+  <source src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/web_collect.mp4"
           type="video/mp4">
 
     Sorry, your browser doesn't support embedded videos.
@@ -29,7 +25,7 @@ This field plug-in is useful for many types of timed assessment. For example, wh
 
 This wiki goes into full detail on how the timed-field-list field plug-in works and how to use it. However, feel free to skip the parts that are not relevant to your situation. The most important sections are sections *1.1 Main sample form*, *3. Choice list*, *4.1 Required parameter*, *4.2 Important parameters*, *5.1.1 Retrieving the raw data*, *5.3 Selected choices*, and possibly *7. Pairing with the button-to-advance field plug-in*. Also be sure to check out the sample form, which demonstrates how to use the field plug-in, as well as many of its parameters.
 
-[![Selected](readme-images/download-button.png)](https://github.com/surveycto/timed-field-list/raw/master/timed-field-list.fieldplugin.zip)
+[![Selected](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/download-button.png)](https://github.com/surveycto/timed-field-list/raw/master/timed-field-list.fieldplugin.zip)
 
 ## 1. Sample forms
 This article is accompanied by two sample forms, but the first is more important. For assistance deploying these forms, check out our support article on deploying form definitions and server datasets.
@@ -69,7 +65,7 @@ Each choice in your choice list will become a column, and the label of that choi
 
 The exception is if one of your choice values matches the value of the `pass` parameter. If this is the case, then that column will not appear in the table.
 
-![headers](readme-images/headers.png)
+![headers](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/headers.png)
 
 For example, this field has this choice list:
 
@@ -97,7 +93,7 @@ It may also be easier to store the list of labels in a calculate field. That way
 <table style="background-color:#f2f2f2">
   <tr>
     <td style="border:solid black 2px;padding:9px">
-      If you are building your form in Excel, keep in mind that Excel uses the single-quote ' to mean the data is a string and not a formula, so it will drop it in the view. If you a cell's value really should start with a single quote, use two of them in a row; that way, the first one will be used to show that the data is a string, and the other one will be a part of the actual data.
+      If you are building your form in Excel, keep in mind that Excel uses the single-quote <code>'</code> to mean the data is a string and not a formula, so it will drop it in the view. If you a cell's value really should start with a single quote, use two of them in a row; that way, the first one will be used to show that the data is a string, and the other one will be a part of the actual data.
     </td>
   </tr>
 </table>
@@ -320,7 +316,7 @@ It is a good idea to add a text field right before the timed-field-list that use
 
 <video controls width="640">
 
-  <source src="readme-images/button-to-advance.mp4"
+  <source src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/button-to-advance.mp4"
           type="video/mp4">
 
     Sorry, your browser doesn't support embedded videos.
