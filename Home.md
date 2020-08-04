@@ -1,3 +1,7 @@
+# Timed field list
+
+Author: Max S. Haberman
+
 In SurveyCTO, you can use [field lists](https://docs.surveycto.com/02-designing-forms/04-sample-forms/05.field-lists.html) to show multiple fields on the same page, and even create a table of select_one or select_multiple fields. This field pug-in expands upon the field list concept with these two improvements:
 
 * The header row which labels the grid of radio buttons for choices persistently remains at the top of the table, like when you freeze the top row of spreadsheet so it can be seen even when you scroll down.
@@ -13,19 +17,12 @@ In SurveyCTO, you can use [field lists](https://docs.surveycto.com/02-designing-
 | --- | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/milliseconds.png" alt="Milliseconds" title="Milliseconds" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/nochange.png" alt="No change" title="No change" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/sm-blocked.png" alt="Blocked checks" title="Blocked checks" width="150px"/> | <img src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/not-blocked.png" alt="No blocking" title="No blocking" width="150px"/> |
 
-This field plug-in is useful for many types of timed assessment. For example, what if you are running an EGRA test, and you would like respondents to complete an illogical comparison test (give an English sentence, and ask if it is logical or illogical)? Take a look at the first screenshot above. There are a series of statements in English, and the respondent must determine if each statement is true or false within a time limit. With this field plug-in, the respondent can easily scroll through each row and select the answers, while still being able to see how much time they have left. All the while, the label header row is persistent.  Check out this video for an example:
-
-<video controls width="640">
-
-  <source src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/web_collect.mp4"
-          type="video/mp4">
-
-    Sorry, your browser doesn't support embedded videos.
-</video>
+This field plug-in is useful for many types of timed assessment. For example, what if you are running an EGRA test, and you would like respondents to complete an illogical comparison test (give an English sentence, and ask if it is logical or illogical)? Take a look at the first screenshot above. There are a series of statements in English, and the respondent must determine if each statement is true or false within a time limit. With this field plug-in, the respondent can easily scroll through each row and select the answers, while still being able to see how much time they have left. All the while, the label header row is persistent. Download and check out [this video](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/web_collect.mp4) for an example.
 
 This wiki goes into full detail on how the timed-field-list field plug-in works and how to use it. However, feel free to skip the parts that are not relevant to your situation. The most important sections are sections *1.1 Main sample form*, *3. Choice list*, *4.1 Required parameter*, *4.2 Important parameters*, *5.1.1 Retrieving the raw data*, *5.3 Selected choices*, and possibly *7. Pairing with the button-to-advance field plug-in*. Also be sure to check out the sample form, which demonstrates how to use the field plug-in, as well as many of its parameters.
 
-[![Selected](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/download-button.png)](https://github.com/surveycto/timed-field-list/raw/master/timed-field-list.fieldplugin.zip)
+[![](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/beta-release-download.jpg)](https://github.com/surveycto/timed-field-list/raw/master/timed-field-list.fieldplugin.zip)  
+*This plug-in is currently under beta. If you you find a problem with the field plug-in, please email max@surveycto.com.*
 
 ## 1. Sample forms
 This article is accompanied by two sample forms, but the first is more important. For assistance deploying these forms, check out our support article on deploying form definitions and server datasets.
@@ -93,7 +90,7 @@ It may also be easier to store the list of labels in a calculate field. That way
 <table style="background-color:#f2f2f2">
   <tr>
     <td style="border:solid black 2px;padding:9px">
-      If you are building your form in Excel, keep in mind that Excel uses the single-quote <code>'</code> to mean the data is a string and not a formula, so it will drop it in the view. If you a cell's value really should start with a single quote, use two of them in a row; that way, the first one will be used to show that the data is a string, and the other one will be a part of the actual data.
+      If you are building your form in Excel, keep in mind that Excel uses the single-quote <code>'</code> to mean the data is a string and not a formula, so it will drop it in the view. If your cell's value really should start with a single quote, use two of them in a row; that way, the first one will be used to show that the data is a string, and the other one will be a part of the actual data.
     </td>
   </tr>
 </table>
@@ -114,8 +111,7 @@ There are a lot of other optional parameters you can use to customize the field 
 
 These parameters affect how the field plug-in will look.
 
-**unit**: The unit the time will be displayed in. This can be 's' for seconds, 'ds' for deciseconds (tenths of a second), 'cs' for centiseconds (hundredths of a second), or 'ms' for milliseconds (thousands of a second). The time given in "duration" will be converted to that unit for the display. For example, if the duration is 20 seconds, and the unit is milliseconds (ms), then it will be displayed as 20000 ms.
-
+**unit**: The unit the time will be displayed in. This can be 's' for seconds, 'ds' for deciseconds (tenths of a second), 'cs' for centiseconds (hundredths of a second), or 'ms' for milliseconds (thousands of a second). The time given in "duration" will be converted to that unit for the display. For example, if the duration is 20 seconds, and the unit is milliseconds (ms), then it will be displayed as 20000 ms.  
 Default: 's'
 
 | **unit** | **Full name** | **Unit in 1 second** |
@@ -129,18 +125,17 @@ Use the unit in single quotes for the parameters, such as `unit='ms'`.
 
 This parameter does nothing if the `duration` parameter is not defined.
 
-**pass**: The value given to the row if no choice is selected. If one of your choices has a value of the `pass` parameter, then that choice will not appear as a column in the table. Do not use a choice value that uses the pipe |, since this is used to store the choices selected (see 4. Retrieving the selected choices below).<br>
+**pass**: The value given to the row if no choice is selected. If one of your choices has a value of the `pass` parameter, then that choice will not appear as a column in the table. Do not use a choice value that uses the pipe |, since this is used to store the choices selected (see 4. Retrieving the selected choices below).  
 Default: -99
 
-**numberrows**: Whether the rows will be numbered. By default, each row is assigned a number to be displayed to the left of the row's label. To turn this off, give this parameter a value of 0.<br>
+**numberrows**: Whether the rows will be numbered. By default, each row is assigned a number to be displayed to the left of the row's label. To turn this off, give this parameter a value of 0.  
 Default: 1
 
-**disp**: Whether or not to display the timer in the field. If this parameter is equal to 0, then the timer will not be displayed. Otherwise, if the `duration` parameter is defined, the default value of this parameter will be 1, and the timer will be displayed.<br>
-Default (if `duration` is specified): 1<br>
+**disp**: Whether or not to display the timer in the field. If this parameter is equal to 0, then the timer will not be displayed. Otherwise, if the `duration` parameter is defined, the default value of this parameter will be 1, and the timer will be displayed.  
+Default (if `duration` is specified): 1  
 Default (if `duration` is not specified): 0
 
-**header**: This will be the header for the row label column. In other words, it will be in the top-left-most cell of the table. You can even use HTML tags if you'd like.
-
+**header**: This will be the header for the row label column. In other words, it will be in the top-left-most cell of the table. You can even use HTML tags if you'd like.  
 Default: (blank)
 
 <table style="background-color:#f2f2f2">
@@ -157,31 +152,27 @@ These parameters affect how the field plug-in will behave under certain circumst
 
 **advance**: Whether the field should auto-advance after time runs out. By default (if the parameter is not specified), when time runs out, then the respondent will stay on the same field until they decide to move on. If this parameter has a value of 1, then when time runs out, the field will auto-advance to the next field. This can be helpful for faster-paced tests. Of course, make sure your respondents still get breaks!
 
-If the field list is not timed, and this parameter has a value of 1, it will not auto-advance while the respondent remains on the field. However, they will be auto-advanced if they leave the field and then return when all of the rows have already been completed.
-
+If the field list is not timed, and this parameter has a value of 1, it will not auto-advance while the respondent remains on the field. However, they will be auto-advanced if they leave the field and then return when all of the rows have already been completed.  
 Default: 0
 
-Note: In web forms, make sure the respondent does not quickly click the "back" button multiple times in a row (four or more times), or it may erase the data for that field, and allow them to complete it again, and cause other issues in the form.
+Note: In web forms, make sure the respondent does not quickly click the "back" button multiple times in a row (four or more times), or it may erase the data for that field, allow them to complete it again, and cause other issues in the form.
 
 **block**: Whether the respondent can change their selections after time runs out. By default, all input will be blocked after time runs out. If this parameter is equal to 0, then an enumerator/respondent can change their selections after time runs out.
 
-If the field list is not timed, then this field will have a value of 0 by default, meaning it will not block answers. However, if the field is not timed, and the `block` parameter has a value of 1, then all values will be blocked if the respondent completes each row, leaves the field, and then returns.
-
+If the field list is not timed, then this field will have a value of 0 by default, meaning it will not block answers. However, if the field is not timed, and the `block` parameter has a value of 1, then all values will be blocked if the respondent completes each row, leaves the field, and then returns.  
 Default: 1
 
-**nochange**: Whether the respondent can change their answer in a row after selecting an answer. Normally, input will not be blocked until time runs out. If this parameter is equal to 1, then that individual row will be blocked as soon as a choice is selected. Not recommended for *select_multiple* fields.
-
+**nochange**: Whether the respondent can change their answer in a row after selecting an answer. Normally, input will not be blocked until time runs out. If this parameter is equal to 1, then that individual row will be blocked as soon as a choice is selected. Not recommended for *select_multiple* fields.  
 Default: 0
 
-**required**: Whether every question row in the table needs to be completed. If this parameter has a value of 1, then the rows will not be disabled (see the `block` parameter above), and the field will not auto-advance (see the `advance` parameter above) until all rows have a choice selected. Once each row has a value, then the `block` and `advance` parameters will take action again (if applicable). However, this parameter does not override the `nochange` parameter.<br>
+**required**: Whether every question row in the table needs to be completed. If this parameter has a value of 1, then the rows will not be disabled (see the `block` parameter above), and the field will not auto-advance (see the `advance` parameter above) until all rows have a choice selected. Once each row has a value, then the `block` and `advance` parameters will take action again (if applicable). However, this parameter does not override the `nochange` parameter.  
 Default: 0
 
 If `nochange` has a value of 1, then completed rows will be blocked, but incomplete rows will not be blocked until they are answered.
 
 This parameter does nothing if the `duration` parameter is not defined.
 
-**endearly**: Whether the respondent can leave the field when there is still time remaining. By default, the respondent can move on to the next field as long as each row has been answered (if they try to leave the field when there are some unanswered rows, they will get a warning that the field is required, and stay where they are). If this parameter has a value of 0, then the respondent cannot leave the field until time has run out, even if all rows have already been completed.
-
+**endearly**: Whether the respondent can leave the field when there is still time remaining. By default, the respondent can move on to the next field as long as each row has been answered (if they try to leave the field when there are some unanswered rows, they will get a warning that the field is required, and stay where they are). If this parameter has a value of 0, then the respondent cannot leave the field until time has run out, even if all rows have already been completed.  
 Default: 1
 
 If `nochange` has a value of 1, then "endearly" will always have a value of 1. Otherwise, all fields would be blocked, and the respondent will be waiting around for the time to run out, even though none of the rows can be changed.
@@ -192,12 +183,12 @@ This parameter does nothing if the `duration` parameter is not defined.
 
 These is recommended for advanced users only.
 
-**adjust**: This is how many pixels taller or shorter the display should be. On most devices, the timer should always be on top and unmoved, and the enumerator/respondent can scroll through the rows of the table. If you find that some devices cannot scroll through the table, then the table is too long, and it should be made shorter. If there is too much blank space below the table, then if you'd like, the table can be made longer. Give this parameter a positive value if the table should be longer, and a negative value if it should be shorter.<br>
+**adjust**: This is how many pixels taller or shorter the display should be. On most devices, the timer should always be on top and unmoved, and the enumerator/respondent can scroll through the rows of the table. If you find that some devices cannot scroll through the table, then the table is too long, and it should be made shorter. If there is too much blank space below the table, then if you'd like, the table can be made longer. Give this parameter a positive value if the table should be longer, and a negative value if it should be shorter.  
 Default: 0
 
 Warning: Use adjust with caution. You'll have good results if all collection devices are the same make and model. However, if your screen sizes are quite different, with the wrong `adjust` value, you may not be able to scroll through the field list.
 
-**immediate**: If this parameter has a value of 1, then a value is immediately set for the field. Even if the field is required but not complete, the respondent can leave the field. This is unlikely to be needed, since choices selected are stored in the metadata.<br>
+**immediate**: If this parameter has a value of 1, then a value is immediately set for the field. Even if the field is required but not complete, the respondent can leave the field. This is unlikely to be needed, since choices selected are stored in the metadata.  
 Default: 0
 
 ## 5. Retrieving the selected choices
@@ -308,16 +299,8 @@ All of that partial data is later joined with a simple concat() expression in th
 Here are other details about how it works:
 * All pages except for the last page are not *required*. This is so the respondent can swipe forward even if not all rows on that page have been completed. That way, if they get stuck, they can move on, and maybe return later with the time they have left.
 * The last page is *required* so the respondent does not accidentally leave the field list pages while the timer is still running.
-* The last page has a `endearly` value of `0`. That way, if all rows on that page are completed, they still cannot move forward until time runs out, which can encourage them to swipe back and check their work, or complete rows they had previously skipped.
+* The last page has an `endearly` value of `0`. That way, if all rows on that page are completed, they still cannot move forward until time runs out, which can encourage them to swipe back and check their work, or complete rows they had previously skipped.
 
 ## 7. Pairing with the button-to-advance field plug-in
 
-It is a good idea to add a text field right before the timed-field-list that uses the [button-to-advance](https://github.com/surveycto/button-to-advance) field plug-in. With that field plug-in, there will be a button the respondent can click/tap to start and move to the next field. Also, if they attempt to go back to that field, they will be automatically moved forward, returning to the field they were on. This is especially helpful on mobile, since if the respondent's finger slips while completing the timed field list and they accidentally swipe back, they will be immediately returned, and able to continue. Check out the video below for an example.
-
-<video controls width="640">
-
-  <source src="https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/button-to-advance.mp4"
-          type="video/mp4">
-
-    Sorry, your browser doesn't support embedded videos.
-</video>
+It is a good idea to add a text field right before the timed-field-list that uses the [button-to-advance](https://github.com/surveycto/button-to-advance) field plug-in. With that field plug-in, there will be a button the respondent can click/tap to start and move to the next field. Also, if they attempt to go back to that field, they will be automatically moved forward, returning to the field they were on. This is especially helpful on mobile, since if the respondent's finger slips while completing the timed field list and they accidentally swipe back, they will be immediately returned, and able to continue. Download and check out out [this video](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/button-to-advance.mp4) for an example.
