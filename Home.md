@@ -267,7 +267,7 @@ Here are other features of the field plug-in that have not already been mentione
 
 Sometimes, it is better to have field lists on multiple pages instead of scrolling down to see all of the choices. To make sure all pages share the same timer that counts down at the same time, you will need to create a series of fields that keep track of the time passed so far.
 
-If you would like to use this method, you can copy the fields in the sample form into your own form. You can add new sections by copying the rows in section 3 (rows 44-54), pasting them below that section, and changing the 3's to new numbers. As you add or remove pages, add an additional "list#" field right below row 17, and in the calculation for the field "all_ans" (currently on row 61), add an additional `, '|', ${all_ans#}` right before the last end parenthesis. You can then change the "list#" fields and choice lists to reflect your own needs.
+If you would like to use this method, you can copy the fields in the sample form into your own form. You can add new sections by copying the rows in section 3 (rows 44-54), pasting them below that section, and changing the 3's to new numbers. As you add or remove pages, add an additional "list#" field right below row 17, and in the *calculation* for the field "all_ans" (currently on row 61), add an additional `, '|', ${all_ans#}` right before the last end parenthesis. You can then change the "list#" fields and choice lists to reflect your own needs.
 
 To change the starting time, simply change the calculation of "time_start" on row 19 from 20 to another number. This will be the start time in seconds
 
