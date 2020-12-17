@@ -22,7 +22,7 @@ This field plug-in is useful for many types of timed assessment. For example, wh
 This wiki goes into full detail on how the timed-field-list field plug-in works and how to use it. However, feel free to skip the parts that are not relevant to your situation. The most important sections are sections *1.1 Main sample form*, *3. Choice list*, *4.1 Required parameter*, *4.2 Important parameters*, *5.1.1 Retrieving the raw data*, *5.3 Selected choices*, and possibly *7. Pairing with the button-to-advance field plug-in*. Also be sure to check out the sample form, which demonstrates how to use the field plug-in, as well as many of its parameters.
 
 [![](https://raw.githubusercontent.com/surveycto/timed-field-list/master/extras/readme-images/beta-release-download.jpg)](https://github.com/surveycto/timed-field-list/raw/master/timed-field-list.fieldplugin.zip)  
-*This plug-in is currently under beta. If you you find a problem with the field plug-in, please email max@surveycto.com.*
+*This plug-in is currently under beta. If you you find a problem with the field plug-in, please email support@surveycto.com.*
 
 ## 1. Sample forms
 This article is accompanied by two sample forms, but the first is more important. For assistance deploying these forms, check out our support article on deploying form definitions and server datasets.
