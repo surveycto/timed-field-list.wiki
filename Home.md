@@ -131,7 +131,7 @@ Default: -99
 **numberrows**: Whether the rows will be numbered. By default, each row is assigned a number to be displayed to the left of the row's label. To turn this off, give this parameter a value of 0.  
 Default: 1
 
-**numberstart**: What number the row numbering starts with. For example, if this field has a value of 8, then the first row will be numbered 8, the second row will be numbered 9, and so on. This is great for multi-page field lists. For an example, check out the [Multi-page timed field list.xlsx](https://github.com/surveycto/timed-field-list/blob/master/extras/sample-form/Multi-page%20timed%20field%20list.xlsx?raw=true) sample form.
+**numberstart**: What number the row numbering starts with. For example, if this field has a value of 8, then the first row will be numbered 8, the second row will be numbered 9, and so on. This is great for multi-page field lists. For an example, check out the [multi-page timed field list.xlsx](https://github.com/surveycto/timed-field-list/blob/master/extras/sample-form/Multi-page%20timed%20field%20list.xlsx?raw=true) sample form.
 Default: 1
 
 **disp**: Whether or not to display the timer in the field. If this parameter is equal to 0, then the timer will not be displayed. Otherwise, if the `duration` parameter is defined, the default value of this parameter will be 1, and the timer will be displayed.  
